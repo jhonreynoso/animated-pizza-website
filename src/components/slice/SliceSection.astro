@@ -1,0 +1,198 @@
+---
+import { SLICE_COPY, SLICE_PIZZA_ID } from '../../data/sections';
+import { REST_CLIP_PATH, SLICE_CLIP_PATH } from '../../lib/slice-geometry';
+import Headline from '../ui/Headline.astro';
+import Photo from '../ui/Photo.astro';
+
+const photoName = `pizzas/${SLICE_PIZZA_ID}`;
+---
+
+<section class="slice-section" data-section="slice" aria-labelledby="slice-title">
+  <div class="stage" data-ref="stage">
+    <div class="copy">
+      <Headline id="slice-title" class="headline" lines={SLICE_COPY.headline} reveal />
+      <p>{SLICE_COPY.text}</p>
+      <div class="hint" data-ref="hint">
+        {SLICE_COPY.scrollHint} <span class="hint-bar"></span>
+      </div>
+    </div>
+    {/* The same photo twice, without the slice and only with it, and the cheese in between. */}
+    <div class="pizza" data-ref="pizza" role="img" aria-label={SLICE_COPY.imageLabel}>
+      <Photo class="layer" name={photoName} style={{ 'clip-path': REST_CLIP_PATH }} />
+      <canvas class="cheese" data-ref="cheese" width="700" height="1100"></canvas>
+      <div class="layer slice" data-ref="slice">
+        <Photo class="layer" name={photoName} style={{ 'clip-path': SLICE_CLIP_PATH }} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .slice-section {
+    overflow: hidden;
+    background: var(--color-night);
+    color: #c5e2c4;
+  }
+
+  .stage {
+    --pizza-size: min(46vw, 80svh);
+
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+  }
+
+  /* Light of the oven behind the pan. */
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 71% 60%, #a8431a99, #5c1f0c55 28%, #0000 56%);
+  }
+
+  .copy {
+    position: absolute;
+    z-index: 2;
+    top: 52%;
+    left: max(5vw, 16px);
+    transform: translateY(-50%);
+  }
+
+  .headline {
+    font-size: min(8.6vw, 17svh);
+  }
+
+  p {
+    max-width: 34ch;
+    margin-top: 20px;
+    color: #f3e3cf;
+  }
+
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 26px;
+    color: #f3e3cf;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .hint-bar {
+    width: 150px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #ffffff30;
+  }
+
+  .hint-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: #f4c95d;
+    transform: scaleX(var(--hint-progress, 0));
+    transform-origin: 0 0;
+  }
+
+  .pizza {
+    position: absolute;
+    top: calc(63% - var(--pizza-size) / 2);
+    left: calc(71% - var(--pizza-size) / 2);
+    width: var(--pizza-size);
+    height: var(--pizza-size);
+  }
+
+  /* Iron pan. */
+  .pizza::before {
+    content: '';
+    position: absolute;
+    inset: -7%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      #1d1716 0 82%,
+      #2f2725 85%,
+      #151010 88% 96%,
+      #5a4a44 97.5%,
+      #0b0706 100%
+    );
+    box-shadow: 0 50px 90px #000c;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slice {
+    filter: drop-shadow(0 8px 10px #3a1a0a66);
+  }
+
+  .cheese {
+    position: absolute;
+    top: -45%;
+    left: 15%;
+    width: 70%;
+    height: 110%;
+    filter: drop-shadow(0 6px 7px #0008);
+  }
+
+  @media (width < 900px) {
+    .stage {
+      --pizza-size: min(88vw, 42svh);
+    }
+
+    .stage::before {
+      background: radial-gradient(circle at 50% 74%, #a8431a99, #0000 60%);
+    }
+
+    .copy {
+      top: 78px;
+      right: 16px;
+      transform: none;
+    }
+
+    .headline {
+      font-size: min(15.5vw, 7.2svh);
+    }
+
+    p {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .hint {
+      margin-top: 10px;
+    }
+
+    .hint-bar {
+      width: 84px;
+    }
+
+    .pizza {
+      top: auto;
+      bottom: -3svh;
+      left: calc(50% - var(--pizza-size) / 2);
+    }
+  }
+
+  @media (600px <= width < 900px) {
+    p {
+      font-size: 20px;
+    }
+  }
+
+  @media (width < 900px) and (height <= 740px) {
+    .stage {
+      --pizza-size: min(86vw, 44svh);
+    }
+
+    p {
+      display: none;
+    }
+  }
+</style>

@@ -4,10 +4,12 @@ import { initHero } from './hero/hero';
 import { initMenu } from './menu/menu';
 import { reloadOnMotionChange } from './shared/environment';
 import { ScrollTrigger } from './shared/gsap';
+import { initSlice } from './slice/slice';
 
 const header = initHeader();
 const menu = initMenu();
 initHero({ header, createMenuPreview: menu.createPreview });
+initSlice();
 initHeadlines();
 reloadOnMotionChange();
 
