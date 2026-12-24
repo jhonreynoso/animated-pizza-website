@@ -1,11 +1,13 @@
 import { initHeader } from './header';
 import { initHeadlines } from './headlines';
+import { initHero } from './hero/hero';
 import { initMenu } from './menu/menu';
 import { reloadOnMotionChange } from './shared/environment';
 import { ScrollTrigger } from './shared/gsap';
 
-initHeader();
-initMenu();
+const header = initHeader();
+const menu = initMenu();
+initHero({ header, createMenuPreview: menu.createPreview });
 initHeadlines();
 reloadOnMotionChange();
 

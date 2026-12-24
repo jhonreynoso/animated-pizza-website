@@ -1,0 +1,116 @@
+---
+import { FIRST_PIZZA, PIZZAS } from '../../data/pizzas';
+import { ARC_PATH, getArcDotTransform } from '../../lib/progress-arc';
+import Photo from '../ui/Photo.astro';
+
+/** The blurred copies are only seen while moving, so they can be smaller than the photos. */
+const BLUR_SIZE_PX = 460;
+---
+
+<div class="zoom" data-ref="zoom">
+  <div
+    class="pizza"
+    data-ref="pizza"
+    role="img"
+    aria-label={`${FIRST_PIZZA.name}, vista desde arriba`}
+  >
+    <svg class="orbit" data-ref="orbit" viewBox="0 0 1000 1000" aria-hidden="true">
+      <path d={ARC_PATH} stroke-width="1.5" opacity=".35"></path>
+      <path
+        class="arc"
+        data-ref="arc"
+        d={ARC_PATH}
+        stroke-width="3.5"
+        pathLength="1"
+        stroke-dasharray="1 2"
+        stroke-dashoffset="1"
+      ></path>
+      <g data-ref="arc-dot" transform={getArcDotTransform(0)}>
+        <circle class="dot" cx="990" cy="500" r="9"></circle>
+      </g>
+    </svg>
+    <div class="disc" data-ref="disc">
+      {PIZZAS.map(({ id }, i) => (
+        <Photo
+          class:list={['layer', { 'is-first': i === 0 }]}
+          data-ref="photo"
+          name={`pizzas/${id}`}
+          loading="eager"
+          fetchpriority={i === 0 ? 'high' : 'low'}
+          draggable="false"
+        />
+      ))}
+      {PIZZAS.map(() => (
+        <canvas class="layer" data-ref="blur" width={BLUR_SIZE_PX} height={BLUR_SIZE_PX} />
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .zoom {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pizza {
+    position: absolute;
+    top: calc(var(--pizza-center-y) - var(--pizza-size) / 2);
+    left: calc(50% - var(--pizza-size) / 2);
+    width: var(--pizza-size);
+    height: var(--pizza-size);
+    border-radius: 50%;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .pizza:active {
+    cursor: grabbing;
+  }
+
+  /* Soft shadow around the pizza. */
+  .pizza::before {
+    content: '';
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #0007 86%, #0000);
+  }
+
+  .orbit {
+    position: absolute;
+    inset: -7%;
+    width: 114%;
+    height: 114%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--pizza-text);
+    pointer-events: none;
+  }
+
+  .dot {
+    fill: var(--pizza-text);
+    stroke: none;
+  }
+
+  .disc,
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .layer {
+    opacity: 0;
+  }
+
+  .is-first {
+    opacity: 1;
+  }
+</style>

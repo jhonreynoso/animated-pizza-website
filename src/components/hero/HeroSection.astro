@@ -1,0 +1,158 @@
+---
+import { FIRST_PIZZA, PIZZAS } from '../../data/pizzas';
+import { SITE } from '../../data/site';
+import PizzaBackdrop from '../ui/PizzaBackdrop.astro';
+import FloatingIngredients from './FloatingIngredients.astro';
+import GiantWord from './GiantWord.astro';
+import HeroInfo from './HeroInfo.astro';
+import HeroPicker from './HeroPicker.astro';
+import SpinningPizza from './SpinningPizza.astro';
+---
+
+{/* From back to front: backdrop, night, sauce, words, ingredients, pizza, texts and cream. */}
+<section class="hero" data-section="hero" aria-label="Pizzas">
+  <h1 class="visually-hidden">{SITE.title}</h1>
+  <PizzaBackdrop />
+  <div class="night" data-ref="night"></div>
+  <canvas class="sauce" data-ref="sauce" aria-hidden="true"></canvas>
+  <div class="brand" data-ref="brand" aria-hidden="true">
+    {SITE.name}
+  </div>
+  <div class="words" data-ref="words" aria-hidden="true">
+    <GiantWord pizza={FIRST_PIZZA} />
+  </div>
+  <div class="ingredients" data-ref="ingredients" aria-hidden="true">
+    <FloatingIngredients pizza={FIRST_PIZZA} />
+  </div>
+  <SpinningPizza />
+  <HeroInfo />
+  <HeroPicker />
+  <div class="cream" data-ref="cream" aria-hidden="true" inert></div>
+
+  {PIZZAS.map((pizza) => (
+    <>
+      <template data-template={`word-${pizza.id}`}>
+        <GiantWord pizza={pizza} />
+      </template>
+      <template data-template={`ingredients-${pizza.id}`}>
+        <FloatingIngredients pizza={pizza} />
+      </template>
+    </>
+  ))}
+</section>
+
+<style>
+  .hero {
+    --pizza-size: min(58vw, 102svh);
+    --pizza-center-y: calc(100% - var(--pizza-size) * 0.13);
+
+    position: relative;
+    isolation: isolate;
+    height: 100svh;
+    min-height: 580px;
+    overflow: hidden;
+    color: var(--pizza-text);
+  }
+
+  .night {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    background: radial-gradient(circle at 50% 96%, #8a2c0e 0, #3a1208 34%, var(--color-night) 66%);
+  }
+
+  .sauce {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .brand {
+    position: absolute;
+    z-index: 1;
+    top: 17svh;
+    right: 0;
+    left: 0;
+    visibility: hidden;
+    width: max-content;
+    margin: auto;
+    color: var(--color-cream);
+    font: 400 min(35vw, 50svh) / 1 var(--font-display);
+    text-transform: uppercase;
+    transform-origin: 0 0;
+  }
+
+  .words {
+    position: absolute;
+    z-index: 1;
+    top: max(70px, 9.5svh);
+    right: 0;
+    left: 0;
+    height: min(50.5svh, 56vw);
+    overflow: hidden;
+  }
+
+  .ingredients {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cream {
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    clip-path: circle(0);
+    pointer-events: none;
+  }
+
+  /* The preview is a copy of the first panels of the menu, which keep their width. */
+  .cream > :global(*) {
+    flex: none;
+  }
+
+  /* The menu waits behind the hero while it is pinned: see the menu section. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .hero {
+      z-index: 3;
+    }
+  }
+
+  @media (width < 900px) {
+    .hero {
+      --pizza-size: min(114vw, 51svh);
+      --pizza-center-y: 46svh;
+    }
+
+    .brand {
+      top: 12svh;
+      font-size: min(44vw, 30svh);
+    }
+
+    .words {
+      top: 60px;
+      height: 30svh;
+    }
+  }
+
+  @media (600px <= width < 900px) {
+    .hero {
+      --pizza-size: min(114vw, 57svh);
+      --pizza-center-y: 47svh;
+    }
+  }
+
+  @media (width < 900px) and (height <= 740px) {
+    .hero {
+      --pizza-size: min(108vw, 48svh);
+      --pizza-center-y: 43svh;
+    }
+  }
+</style>

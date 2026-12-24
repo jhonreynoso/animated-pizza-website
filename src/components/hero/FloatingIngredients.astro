@@ -1,0 +1,90 @@
+---
+import type { Pizza } from '../../data/pizzas';
+import { HERO_SLOTS, HERO_SLOTS_COMPACT } from '../../data/placements';
+import Photo from '../ui/Photo.astro';
+
+interface Props {
+  pizza: Pizza;
+}
+
+const { ingredients } = Astro.props.pizza;
+const layouts = [
+  { name: 'wide', slots: HERO_SLOTS },
+  { name: 'compact', slots: HERO_SLOTS_COMPACT },
+];
+---
+
+<div>
+  {layouts.map(({ name, slots }) => (
+    <div class={name}>
+      {slots.map(({ ingredient, x, y, size, depth, blur }, i) => (
+        <div class="slot" data-depth={depth} style={{ left: `${x}%`, top: `${y}%` }}>
+          <div data-ref="ingredient">
+            <Photo
+              class="photo"
+              name={ingredients[ingredient]}
+              loading="eager"
+              style={{
+                '--size': `${size}vw`,
+                '--rotation': `${i * 67}deg`,
+                '--float-duration': `${3.6 + i * 0.5}s`,
+                filter: blur > 0 ? `blur(${blur}px)` : undefined,
+              }}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .compact {
+    display: none;
+  }
+
+  .slot {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .photo {
+    position: absolute;
+    top: calc(var(--size) / -2);
+    left: calc(var(--size) / -2);
+    width: var(--size);
+    max-width: none;
+    filter: drop-shadow(0 14px 12px #0005);
+    rotate: var(--rotation);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .photo {
+      animation: float var(--float-duration) ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes float {
+    to {
+      rotate: calc(var(--rotation) + 34deg);
+      translate: 0 22px;
+    }
+  }
+
+  @media (width < 900px) {
+    .wide {
+      display: none;
+    }
+
+    .compact {
+      display: block;
+    }
+  }
+
+  @media (width < 900px) and (height <= 740px) {
+    .slot:nth-child(n + 5) {
+      display: none;
+    }
+  }
+</style>

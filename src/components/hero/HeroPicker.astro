@@ -1,0 +1,133 @@
+---
+import { FIRST_PIZZA, PIZZAS } from '../../data/pizzas';
+import { formatPrice } from '../../lib/format';
+import IconButton from '../ui/IconButton.astro';
+import Photo from '../ui/Photo.astro';
+---
+
+<div class="side" data-ref="side">
+  <p class="price" data-ref="price" data-hero-detail>
+    {formatPrice(FIRST_PIZZA.price)}
+  </p>
+  <ul class="facts" data-hero-detail>
+    {FIRST_PIZZA.facts.map((fact) => (
+      <li data-ref="fact">{fact}</li>
+    ))}
+  </ul>
+  <div class="thumbnails" data-hero-control role="group" aria-label="Elegir pizza">
+    {PIZZAS.map(({ id, name }, i) => (
+      <button
+        class="thumbnail"
+        type="button"
+        data-ref="thumbnail"
+        aria-label={name}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+      >
+        <Photo class="photo" name={`pizzas/${id}-mini`} loading="eager" />
+      </button>
+    ))}
+  </div>
+  <IconButton class="next" data-ref="next" data-hero-control label="Pizza siguiente">
+    →
+  </IconButton>
+</div>
+
+<style>
+  .side {
+    position: absolute;
+    z-index: 4;
+    right: max(3vw, 16px);
+    bottom: 6svh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: calc(50vw - var(--pizza-size) * 0.5 - max(3vw, 16px) - 18px);
+    max-width: 290px;
+    text-align: right;
+  }
+
+  .price {
+    font: 400 clamp(32px, 3.2vw, 50px) / 1 var(--font-display);
+  }
+
+  .facts {
+    margin: 12px 0 18px;
+    line-height: 1.55;
+  }
+
+  .thumbnails {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+
+  .thumbnail {
+    flex: 0 1 40px;
+    width: 40px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    opacity: 0.72;
+    transition:
+      opacity 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .thumbnail[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--pizza-text);
+    opacity: 1;
+  }
+
+  .photo {
+    transition: transform 0.5s;
+  }
+
+  .thumbnail[aria-pressed='true'] .photo,
+  .thumbnail:hover .photo {
+    transform: rotate(90deg);
+  }
+
+  @media (width < 900px) {
+    .side {
+      bottom: 22px;
+      left: 16px;
+      display: block;
+      width: auto;
+      max-width: none;
+    }
+
+    .price {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 60px);
+      font-size: 27px;
+    }
+
+    .facts,
+    .next {
+      display: none;
+    }
+
+    .thumbnails {
+      justify-content: space-between;
+      margin: 0;
+    }
+
+    .thumbnail {
+      flex-basis: 48px;
+      width: 48px;
+    }
+  }
+
+  @media (600px <= width < 900px) {
+    .price {
+      bottom: calc(100% + 64px);
+      font-size: 40px;
+    }
+
+    .thumbnail {
+      flex-basis: 64px;
+    }
+  }
+</style>

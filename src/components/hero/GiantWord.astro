@@ -1,0 +1,41 @@
+---
+import type { Pizza } from '../../data/pizzas';
+
+interface Props {
+  pizza: Pizza;
+}
+
+const { word, colors } = Astro.props.pizza;
+/** Shorter words would be taller than their space. */
+const MIN_LETTERS = 5;
+const letterCount = Math.max(word.length, MIN_LETTERS);
+---
+
+<div class="word" style={{ '--letter-count': letterCount, color: colors.word }}>
+  {[...word].map((letter) => (
+    <span>{letter}</span>
+  ))}
+</div>
+
+<style>
+  .word {
+    position: absolute;
+    inset: 0;
+    font-family: var(--font-display);
+    font-size: min(calc(186vw / var(--letter-count)), 45svh);
+    line-height: 1.12;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  span {
+    display: inline-block;
+  }
+
+  @media (width < 900px) {
+    .word {
+      font-size: min(calc(184vw / var(--letter-count)), 25svh);
+    }
+  }
+</style>
