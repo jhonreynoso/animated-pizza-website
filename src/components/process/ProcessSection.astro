@@ -1,0 +1,191 @@
+---
+import { PROCESS_COPY, PROCESS_STEPS } from '../../data/sections';
+import Oven from './Oven.astro';
+import PizzaBoard from './PizzaBoard.astro';
+---
+
+<section class="process" id="process" data-section="process" aria-labelledby="process-title">
+  <div class="stage" data-ref="stage">
+    <h2 class="title" id="process-title">
+      {PROCESS_COPY.headline}
+    </h2>
+    <Oven />
+    <ol class="steps">
+      {PROCESS_STEPS.map(({ title, text }) => (
+        <li class="step" data-ref="step">
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="marks" aria-hidden="true">
+      {PROCESS_STEPS.map(() => (
+        <span class="mark" data-ref="mark" />
+      ))}
+    </div>
+    <PizzaBoard />
+  </div>
+</section>
+
+<style>
+  .process {
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 100svh;
+    padding: 110px max(5vw, 16px) 60px;
+    background: var(--color-paper);
+  }
+
+  .title {
+    z-index: 2;
+    margin-bottom: 24px;
+    color: var(--color-brand);
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .steps {
+    z-index: 2;
+    display: grid;
+    gap: 26px;
+    width: min(38vw, 560px);
+  }
+
+  h3 {
+    font-size: min(7vw, 14.5svh);
+  }
+
+  p {
+    max-width: 34ch;
+    margin-top: 16px;
+  }
+
+  .marks {
+    display: none;
+  }
+
+  @media (width < 900px) {
+    .title {
+      font-size: 17px;
+    }
+
+    .steps {
+      width: auto;
+    }
+
+    h3 {
+      font-size: min(13.5vw, 8svh);
+    }
+
+    p {
+      margin-top: 6px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  }
+
+  @media (600px <= width < 900px) {
+    p {
+      font-size: 20px;
+    }
+  }
+
+  /* The section is a plain list by default. With animations the steps are stacked in the same
+     place and the scroll shows one at a time. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .stage {
+      height: 100svh;
+      min-height: 600px;
+      padding-bottom: 0;
+    }
+
+    .title {
+      position: absolute;
+      top: 15svh;
+    }
+
+    .steps {
+      --active-y: -50%;
+      --travel: 46px;
+
+      position: absolute;
+      top: 50%;
+      display: block;
+    }
+
+    .step {
+      position: absolute;
+      visibility: hidden;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(calc(var(--active-y) + var(--travel)));
+      transition:
+        opacity 0.28s,
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s 0.28s;
+    }
+
+    .step.is-past {
+      transform: translateY(calc(var(--active-y) - var(--travel)));
+    }
+
+    .step.is-active {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(var(--active-y));
+      transition-delay: 0.12s, 0.12s, 0s;
+    }
+
+    .marks {
+      position: absolute;
+      z-index: 2;
+      bottom: 11svh;
+      display: flex;
+      gap: 8px;
+    }
+
+    .mark {
+      width: 44px;
+      height: 5px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #25120b2e;
+    }
+
+    .mark::after {
+      content: '';
+      display: block;
+      height: 100%;
+      background: var(--color-brand);
+      transform: scaleX(0);
+      transform-origin: 0 0;
+      transition: transform 0.4s;
+    }
+
+    .mark.is-done::after {
+      transform: none;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width < 900px) {
+    .title {
+      top: 78px;
+    }
+
+    .steps {
+      --active-y: 0%;
+      --travel: 30px;
+
+      top: 104px;
+      right: 16px;
+      left: 16px;
+    }
+
+    .marks {
+      bottom: 22px;
+    }
+  }
+</style>

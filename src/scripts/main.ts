@@ -3,6 +3,7 @@ import { initHeader } from './header';
 import { initHeadlines } from './headlines';
 import { initHero } from './hero/hero';
 import { initMenu } from './menu/menu';
+import { initProcess } from './process/process';
 import { reloadOnMotionChange } from './shared/environment';
 import { ScrollTrigger } from './shared/gsap';
 import { initSlice } from './slice/slice';
@@ -12,6 +13,7 @@ const menu = initMenu();
 initHero({ header, createMenuPreview: menu.createPreview });
 initSlice();
 initBuilder();
+initProcess();
 initHeadlines();
 reloadOnMotionChange();
 

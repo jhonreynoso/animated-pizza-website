@@ -1,0 +1,80 @@
+---
+import { seededRandom } from '../../lib/math';
+import Photo from '../ui/Photo.astro';
+
+const SPARK_COUNT = 18;
+
+const sparks = Array.from({ length: SPARK_COUNT }, (_, i) => ({
+  left: `${8 + 84 * seededRandom(i + 5)}%`,
+  '--duration': `${2 + 3 * seededRandom(i)}s`,
+  // A negative delay starts each spark half way, so they do not all leave together.
+  '--delay': `${-5 * seededRandom(i + 2)}s`,
+  '--drift': `${-60 + 120 * seededRandom(i + 8)}px`,
+}));
+---
+
+<div class="oven" data-ref="oven" aria-hidden="true">
+  <Photo class="photo" name="oven" />
+  {sparks.map((style) => (
+    <span class="spark" style={style} />
+  ))}
+</div>
+
+<style>
+  .oven {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    visibility: hidden;
+    width: 51vw;
+    height: 94%;
+    overflow: hidden;
+    border-radius: 25.5vw 25.5vw 0 0 / min(25.5vw, 48svh) min(25.5vw, 48svh) 0 0;
+    background: #140805;
+  }
+
+  .oven::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 78%, #ff7a1f66, #0000 55%);
+    box-shadow: inset 0 0 90px 30px #0d0503;
+  }
+
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .spark {
+    position: absolute;
+    bottom: 18%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffb648;
+    box-shadow: 0 0 10px 3px #ff6a1a;
+    opacity: 0;
+    animation: rise var(--duration) linear var(--delay) infinite;
+  }
+
+  @keyframes rise {
+    10% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift), -60svh) scale(0.2);
+    }
+  }
+
+  @media (width < 900px) {
+    .oven {
+      width: 100%;
+      height: 64%;
+      border-radius: 50vw 50vw 0 0 / min(50vw, 26svh) min(50vw, 26svh) 0 0;
+    }
+  }
+</style>

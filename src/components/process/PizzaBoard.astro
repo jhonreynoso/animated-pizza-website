@@ -1,0 +1,126 @@
+---
+import { STAGE_INGREDIENTS } from '../../data/placements';
+import { BAKED_PIZZA_ID } from '../../data/sections';
+import Photo from '../ui/Photo.astro';
+import ToppingPile from '../ui/ToppingPile.astro';
+
+/** Toppings of the recipe, laid out close to the ones in the photo of the baked pizza. */
+const TOPPING_PILES = [
+  {
+    topping: { id: 'cherry-tomato', pieceCount: 7, pieceSizePercent: 11 },
+    phase: 3,
+    radiusPercent: 31,
+  },
+  { topping: { id: 'basil', pieceCount: 6, pieceSizePercent: 14 }, phase: 6, radiusPercent: 27 },
+];
+---
+
+{/* `animated` layers only exist while the pizza is being made; the still page shows it baked. */}
+<div class="board" data-ref="board" aria-hidden="true">
+  {STAGE_INGREDIENTS.map(({ image, x, y, size }) => (
+    <Photo
+      class="ingredient animated"
+      data-ref="stage-ingredient"
+      name={image}
+      loading="eager"
+      style={{ left: `${x}%`, top: `${y}%`, width: `${size}%` }}
+    />
+  ))}
+  <div class="layer table" data-ref="table">
+    <div class="layer" data-ref="pizza">
+      <canvas class="flour animated" data-ref="flour" width="720" height="720"></canvas>
+      <Photo class="layer" data-ref="dough" name="layers/dough" />
+      <div class="layer dough-shade animated" data-ref="dough-shade"></div>
+      <Photo class="layer" data-ref="sauce" name="layers/sauce" />
+      <Photo class="layer" data-ref="cheese" name="layers/cheese" />
+      <div class="layer" data-ref="toppings">
+        {TOPPING_PILES.map((pile) => (
+          <ToppingPile {...pile} />
+        ))}
+      </div>
+      <Photo class="layer" data-ref="baked-pizza" name={`pizzas/${BAKED_PIZZA_ID}`} />
+    </div>
+    <div class="layer heat" data-ref="heat"></div>
+  </div>
+</div>
+
+<style>
+  .board {
+    --size: min(43vw, 76svh);
+
+    position: absolute;
+    top: calc(53% - var(--size) / 2);
+    left: calc(72% - var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    perspective: 1400px;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Shadow of the pizza on the table. */
+  .table::before {
+    content: '';
+    position: absolute;
+    inset: -5% -6% -9%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #3a1a0a88 74%, #0000);
+    opacity: var(--shadow-opacity, 1);
+  }
+
+  .flour {
+    position: absolute;
+    inset: -22%;
+    width: 144%;
+    height: 144%;
+  }
+
+  /* Light and shade that make the flat photo look like a ball of dough. */
+  .dough-shade {
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 36% 30%, #fff9 0, #fff0 40%),
+      radial-gradient(circle at 58% 64%, #0000 40%, #8a5a2a99 72%);
+  }
+
+  .heat {
+    border-radius: 50%;
+    background: radial-gradient(circle at 78% 30%, #ff9a3ccc, #ff5a1a55 45%, #0000 72%);
+    opacity: 0;
+    mix-blend-mode: screen;
+  }
+
+  .ingredient {
+    position: absolute;
+    filter: drop-shadow(0 14px 12px #3a1a0a55);
+  }
+
+  @media (width < 900px) {
+    .board {
+      --size: min(84vw, 46svh);
+
+      top: calc(65% - var(--size) / 2);
+      left: calc(50% - var(--size) / 2);
+    }
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    .animated {
+      display: none;
+    }
+  }
+
+  @media (width < 900px) and ((scripting: none) or (prefers-reduced-motion: reduce)) {
+    .board {
+      position: relative;
+      top: auto;
+      left: auto;
+      margin: 40px auto 0;
+    }
+  }
+</style>
