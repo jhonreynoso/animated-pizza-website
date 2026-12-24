@@ -12,7 +12,7 @@ Astro · TypeScript estricto · GSAP · Probada en computadora y celular
 
 </div>
 
-Es una página de ejemplo para una pizzería, hecha con Claude Code. Sirve también para donas, tortas, arepas o cualquier producto redondo. Aquí está todo: el código, las fotos y los prompts para hacer la tuya.
+Es una página de ejemplo para una pizzería. Sirve también para donas, tortas, arepas o cualquier producto redondo. Aquí está todo: el código, las fotos y los prompts para hacer la tuya.
 
 ## Lo que trae
 
@@ -52,7 +52,7 @@ Abre `http://localhost:4321`. Cada cambio que guardes se ve al instante.
 
 ### El camino corto: que lo haga la IA
 
-Abre [Claude Code](https://claude.com/claude-code) dentro de la carpeta, pega [este prompt](prompts/3-your-brand.md) y dale tu marca, tus productos y tus fotos.
+Abre tu asistente de código dentro de la carpeta, pega [este prompt](prompts/3-your-brand.md) y dale tu marca, tus productos y tus fotos.
 
 ### El camino manual
 
@@ -196,4 +196,4 @@ Con una cuenta gratis, el repositorio debe ser público.
 
 ## Créditos
 
-Hecha por [@jhonreynoso.ai](https://www.instagram.com/jhonreynoso.ai/) con Claude Code. Las fotos se generaron con Gemini. Está construida con [Astro](https://astro.build) y las animaciones usan [GSAP](https://gsap.com), que tiene [su propia licencia](https://gsap.com/standard-license).
+Hecha por [@jhonreynoso.ai](https://www.instagram.com/jhonreynoso.ai/). Las fotos se generaron con Gemini. Está construida con [Astro](https://astro.build) y las animaciones usan [GSAP](https://gsap.com), que tiene [su propia licencia](https://gsap.com/standard-license).
