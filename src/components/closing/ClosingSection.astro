@@ -1,0 +1,123 @@
+---
+import { PIZZAS } from '../../data/pizzas';
+import { CLOSING_RING } from '../../data/placements';
+import { CLOSING_COPY } from '../../data/sections';
+import Button from '../ui/Button.astro';
+import Headline from '../ui/Headline.astro';
+import Photo from '../ui/Photo.astro';
+
+/** The ring has a fixed number of places: extra pizzas are left out. */
+const ring = PIZZAS.flatMap(({ id }, i) => {
+  const place = CLOSING_RING[i];
+  return place ? [{ id, ...place }] : [];
+});
+---
+
+<section class="closing" data-section="closing" aria-labelledby="closing-title">
+  <div class="stage" data-ref="stage">
+    <div class="ring" aria-hidden="true">
+      {ring.map(({ id, wide, compact }) => (
+        <div
+          class="place"
+          data-ref="ring-item"
+          style={{
+            '--x': `${wide.x}%`,
+            '--y': `${wide.y}%`,
+            '--compact-x': `${compact.x}%`,
+            '--compact-y': `${compact.y}%`,
+          }}
+        >
+          <Photo class="photo" data-ref="ring-photo" name={`pizzas/${id}`} />
+        </div>
+      ))}
+    </div>
+    <div class="message">
+      <Headline id="closing-title" class="headline" lines={CLOSING_COPY.headline} reveal />
+      <Button class="action" href="#builder">
+        {CLOSING_COPY.button}
+      </Button>
+    </div>
+    <footer>{CLOSING_COPY.footer}</footer>
+  </div>
+</section>
+
+<style>
+  .closing {
+    overflow: hidden;
+    background: var(--color-night);
+    color: var(--color-paper);
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: 90px 16px 80px;
+    background: radial-gradient(circle at 50% 55%, #a8431a88, #4a190a66 34%, #0000 66%);
+    text-align: center;
+  }
+
+  .headline {
+    font-size: min(9.6vw, 18svh);
+  }
+
+  .message {
+    position: relative;
+  }
+
+  .action {
+    margin-top: 26px;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+  }
+
+  .place {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 0;
+    height: 0;
+  }
+
+  .photo {
+    --size: min(25vw, 46svh);
+
+    position: absolute;
+    top: calc(var(--size) / -2);
+    left: calc(var(--size) / -2);
+    width: var(--size);
+    max-width: none;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 14px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin: auto;
+    border-radius: 16px;
+    padding: 6px 14px;
+    background: #120a08d9;
+    font-size: 14px;
+  }
+
+  @media (width < 900px) {
+    .headline {
+      font-size: min(17vw, 12svh);
+    }
+
+    .place {
+      top: var(--compact-y);
+      left: var(--compact-x);
+    }
+
+    .photo {
+      --size: min(50vw, 30svh);
+    }
+  }
+</style>

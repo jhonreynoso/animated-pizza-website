@@ -1,4 +1,5 @@
 import { initBuilder } from './builder/builder';
+import { initClosing } from './closing';
 import { initCravings } from './cravings';
 import { initHeader } from './header';
 import { initHeadlines } from './headlines';
@@ -16,6 +17,7 @@ initSlice();
 initBuilder();
 initProcess();
 initCravings();
+initClosing();
 initHeadlines();
 reloadOnMotionChange();
 
