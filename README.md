@@ -37,7 +37,7 @@ Es una página de ejemplo para una pizzería. Sirve también para donas, tortas,
 
 ## Empieza en un minuto
 
-Necesitas [Node.js](https://nodejs.org) 22.12 o más nuevo.
+Necesitas [Node.js](https://nodejs.org) 22.23.4 o más nuevo. Con nvm, `nvm use` elige la versión correcta.
 
 ```bash
 git clone https://github.com/jhonreynoso/animated-pizza-website.git
