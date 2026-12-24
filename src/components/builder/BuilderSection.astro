@@ -1,0 +1,91 @@
+---
+import { BUILDER_COPY } from '../../data/builder';
+import { formatPrice } from '../../lib/format';
+import { createInitialOrder, getOrderTotal } from '../../lib/pizza-order';
+import Button from '../ui/Button.astro';
+import Headline from '../ui/Headline.astro';
+import BuilderOptions from './BuilderOptions.astro';
+import BuilderPreview from './BuilderPreview.astro';
+
+const initialTotal = getOrderTotal(createInitialOrder());
+---
+
+<section class="builder" id="builder" data-section="builder" aria-labelledby="builder-title">
+  <div class="workshop">
+    <div>
+      <Headline id="builder-title" class="headline" lines={BUILDER_COPY.headline} reveal />
+      <BuilderOptions />
+      <div class="checkout">
+        <strong class="total" data-ref="total" aria-live="polite">
+          {formatPrice(initialTotal)}
+        </strong>
+        <Button data-ref="order">{BUILDER_COPY.orderButton}</Button>
+        <Button class="surprise" variant="outline" data-ref="surprise">
+          {BUILDER_COPY.surpriseButton}
+        </Button>
+        <output class="summary" data-ref="summary"></output>
+      </div>
+    </div>
+    <BuilderPreview />
+  </div>
+</section>
+
+<style>
+  .builder {
+    background: #0f131b;
+    color: #f3ece1;
+  }
+
+  .workshop {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: 4vw;
+    align-items: center;
+    max-width: 1560px;
+    min-height: 100svh;
+    margin: auto;
+    padding: 84px max(5vw, 16px) 40px;
+  }
+
+  .headline {
+    margin-bottom: 20px;
+    color: #f0283c;
+    font-size: min(6.6vw, 12svh);
+  }
+
+  .checkout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    border-top: 1px solid #ffffff2b;
+    padding-top: 14px;
+  }
+
+  .total {
+    margin-right: 12px;
+    font: 400 40px / 1 var(--font-display);
+  }
+
+  .surprise {
+    border: 1.5px solid #ffffff5c;
+  }
+
+  .summary {
+    flex-basis: 100%;
+    min-height: 1.5em;
+  }
+
+  @media (width < 900px) {
+    .workshop {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+      padding-top: 86px;
+    }
+
+    .headline {
+      margin-bottom: 18px;
+      font-size: min(16vw, 110px);
+    }
+  }
+</style>

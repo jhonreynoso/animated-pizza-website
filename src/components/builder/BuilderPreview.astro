@@ -1,0 +1,49 @@
+---
+import { BUILDER_COPY, TOPPINGS } from '../../data/builder';
+import Photo from '../ui/Photo.astro';
+import ToppingPile from '../ui/ToppingPile.astro';
+---
+
+<div class="preview" data-ref="preview" role="img" aria-label={BUILDER_COPY.previewLabel}>
+  <Photo class="layer" data-ref="dough" name="layers/dough" />
+  <Photo class="layer" data-ref="sauce" name="layers/sauce" />
+  <Photo class="layer" data-ref="cheese" name="layers/cheese" />
+  <div class="layer" data-ref="piles"></div>
+</div>
+{TOPPINGS.map((topping, i) => (
+  <template data-template={`pile-${topping.id}`}>
+    <ToppingPile topping={topping} phase={i + 1} />
+  </template>
+))}
+
+<style>
+  .preview {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 78svh);
+    aspect-ratio: 1;
+  }
+
+  /* Soft shadow under the pizza. */
+  .preview::before {
+    content: '';
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #000 78%, #0000);
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (width < 900px) {
+    .preview {
+      order: -1;
+      width: min(82vw, 46svh);
+    }
+  }
+</style>

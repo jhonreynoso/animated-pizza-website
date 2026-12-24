@@ -1,3 +1,4 @@
+import { initBuilder } from './builder/builder';
 import { initHeader } from './header';
 import { initHeadlines } from './headlines';
 import { initHero } from './hero/hero';
@@ -10,6 +11,7 @@ const header = initHeader();
 const menu = initMenu();
 initHero({ header, createMenuPreview: menu.createPreview });
 initSlice();
+initBuilder();
 initHeadlines();
 reloadOnMotionChange();
 

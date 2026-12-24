@@ -1,0 +1,131 @@
+---
+import type { OptionGroupId } from '../../data/builder';
+import { BUILDER_COPY, BUILDER_OPTIONS, TOPPINGS } from '../../data/builder';
+import { formatOrdinal } from '../../lib/format';
+import { createInitialOrder } from '../../lib/pizza-order';
+import Photo from '../ui/Photo.astro';
+
+interface Choice {
+  id: string;
+  label: string;
+  price: number;
+  isSelected: boolean;
+}
+
+const initialOrder = createInitialOrder();
+const groupIds: OptionGroupId[] = ['crust', 'sauce', 'cheese'];
+
+const layerGroups = groupIds.map((id) => ({
+  id,
+  choices: BUILDER_OPTIONS[id].map((option): Choice => ({
+    ...option,
+    isSelected: option === initialOrder[id],
+  })),
+}));
+const toppingGroup = {
+  id: 'toppings' as const,
+  choices: TOPPINGS.map((topping): Choice => ({
+    ...topping,
+    isSelected: initialOrder.toppings.includes(topping),
+  })),
+};
+---
+
+{[...layerGroups, toppingGroup].map(({ id: groupId, choices }, i) => (
+  <fieldset>
+    <legend>
+      <span class="number">{formatOrdinal(i)}</span>
+      {BUILDER_COPY.groupLabels[groupId]}
+    </legend>
+    <div class="chips">
+      {choices.map(({ id, label, price, isSelected }) => (
+        <button
+          class="chip"
+          type="button"
+          data-group={groupId}
+          value={id}
+          aria-pressed={isSelected ? 'true' : 'false'}
+        >
+          {groupId === 'toppings' && <Photo class="photo" name={`toppings/${id}`} />}
+          {price > 0 ? `${label} +${price}` : label}
+        </button>
+      ))}
+    </div>
+  </fieldset>
+))}
+
+<style>
+  fieldset {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: start;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #ffffff2b;
+    padding: 9px 0;
+  }
+
+  /* Browsers only let a legend take part in the grid when it floats. */
+  legend {
+    float: left;
+    padding: 12px 0 0;
+    font-weight: 800;
+  }
+
+  .number {
+    margin-right: 9px;
+    color: #f43f50;
+    font: 400 20px / 1 var(--font-display);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    border: 1.5px solid #ffffff5c;
+    border-radius: 99px;
+    padding: 0 15px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .chip:hover {
+    border-color: #fff;
+  }
+
+  .chip[aria-pressed='true'] {
+    border-color: #fff;
+    background: #fff;
+    color: #0f131b;
+  }
+
+  .photo {
+    width: 28px;
+    height: 28px;
+    margin-left: -7px;
+    object-fit: contain;
+  }
+
+  @media (width < 900px) {
+    fieldset {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    legend {
+      padding: 0;
+    }
+  }
+</style>
