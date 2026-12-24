@@ -1,4 +1,5 @@
 import { initBuilder } from './builder/builder';
+import { initCravings } from './cravings';
 import { initHeader } from './header';
 import { initHeadlines } from './headlines';
 import { initHero } from './hero/hero';
@@ -14,6 +15,7 @@ initHero({ header, createMenuPreview: menu.createPreview });
 initSlice();
 initBuilder();
 initProcess();
+initCravings();
 initHeadlines();
 reloadOnMotionChange();
 
