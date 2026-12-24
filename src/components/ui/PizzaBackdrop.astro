@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** Glow with the colours of a pizza. The texture is painted by `scripts/shared/pizza-theme.ts`. */
+type Props = HTMLAttributes<'div'>;
+---
+
+<div class="backdrop" data-ref="backdrop" {...Astro.props}></div>
+
+<style>
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 82%, var(--pizza-center), var(--pizza-edge) 80%);
+  }
+
+  .backdrop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--texture-image) center / cover;
+    opacity: var(--texture-strength);
+    mix-blend-mode: var(--texture-blend);
+  }
+</style>

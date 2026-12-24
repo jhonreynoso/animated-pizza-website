@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { getImage } from '../../lib/images';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height'> {
+  /** Path inside `src/assets/images`, without extension. */
+  name: string;
+}
+
+const { name, alt = '', loading = 'lazy', ...rest } = Astro.props;
+const { src, width, height } = getImage(name);
+---
+
+<img
+  src={src}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={loading}
+
+  {...rest}
+/>

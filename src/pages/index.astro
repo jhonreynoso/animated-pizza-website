@@ -1,0 +1,21 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import { FIRST_PIZZA } from '../data/pizzas';
+import { SITE } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImage } from '../lib/images';
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  colors={FIRST_PIZZA.colors}
+  heroImage={getImage(`pizzas/${FIRST_PIZZA.id}`)}
+>
+  <SiteHeader />
+  <main id="content"></main>
+</BaseLayout>
+
+<script>
+  import '../scripts/main';
+</script>

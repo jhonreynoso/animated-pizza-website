@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'brand' | 'ink' | 'cream' | 'outline';
+
+interface Props extends HTMLAttributes<'button'> {
+  variant?: Variant;
+  /** With an address the button is rendered as a link. */
+  href?: string;
+}
+
+const { variant = 'brand', href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attributes = href ? { href } : { type: 'button' as const };
+---
+
+<Tag class:list={['button', variant, className]} {...attributes} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 99px;
+    padding: 0 24px;
+    font: 600 16px / 1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .brand {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  .ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .cream {
+    background: #fdf0df;
+    color: var(--color-brand);
+  }
+
+  .outline {
+    border: 2px solid currentcolor;
+    background: none;
+    color: inherit;
+  }
+</style>

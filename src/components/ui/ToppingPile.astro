@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import type { Topping } from '../../data/builder';
+import { layoutToppingPieces } from '../../lib/topping-layout';
+import Photo from './Photo.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+  topping: Pick<Topping, 'id' | 'pieceCount' | 'pieceSizePercent'>;
+  /** Any number. Piles with different phases do not land on the same spots. */
+  phase: number;
+  radiusPercent?: number;
+}
+
+const { topping, phase, radiusPercent = 31, ...rest } = Astro.props;
+const pieces = layoutToppingPieces({
+  count: topping.pieceCount,
+  sizePercent: topping.pieceSizePercent,
+  phase,
+  radiusPercent,
+});
+---
+
+<div {...rest}>
+  {pieces.map(({ left, top, size, rotationDeg }) => (
+    <div
+      class="piece"
+      data-topping-piece
+      style={{ left: `${left}%`, top: `${top}%`, width: `${size}%` }}
+    >
+      <Photo
+        class="photo"
+        name={`toppings/${topping.id}`}
+        loading="eager"
+        style={{ rotate: `${rotationDeg}deg` }}
+      />
+    </div>
+  ))}
+</div>
+
+<style>
+  .piece {
+    position: absolute;
+    filter: drop-shadow(0 4px 3px #2a0d00a0);
+  }
+
+  .photo {
+    width: 100%;
+  }
+</style>

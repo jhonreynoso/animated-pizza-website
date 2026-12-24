@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'h2'> {
+  lines: readonly string[];
+  /** Makes the lines rise one by one when the headline enters the screen. */
+  reveal?: boolean;
+}
+
+const { lines, reveal = false, ...rest } = Astro.props;
+---
+
+<h2 data-reveal={reveal ? '' : undefined} {...rest}>
+  {lines.map((line) => (
+    <span class="mask">
+      <span class="line" data-ref="line">
+        {line}
+      </span>
+    </span>
+  ))}
+</h2>
+
+<style>
+  .mask {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.08em;
+  }
+
+  .line {
+    display: block;
+  }
+</style>
