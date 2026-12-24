@@ -1,0 +1,105 @@
+---
+import type { Pizza } from '../../data/pizzas';
+import { PIZZAS } from '../../data/pizzas';
+import { MENU_INGREDIENT_PLACEMENTS } from '../../data/placements';
+import { getColorVariables } from '../../lib/pizza-theme';
+import Photo from '../ui/Photo.astro';
+import PanelText from './PanelText.astro';
+
+interface Props {
+  pizza: Pizza;
+  index: number;
+}
+
+const { pizza, index } = Astro.props;
+/** Each pizza hangs over the next panel, so earlier panels go on top. */
+const stackOrder = PIZZAS.length - index;
+---
+
+<article
+  class="panel"
+  data-ref="panel"
+  data-pizza={pizza.id}
+  style={{ ...getColorVariables(pizza.colors), 'z-index': stackOrder }}
+>
+  <PanelText pizza={pizza} index={index} />
+  {/* Same text in light colours, on a coat of colour that shrinks into a circle. */}
+  <div class="cover" data-ref="panel-cover" aria-hidden="true">
+    <PanelText pizza={pizza} index={index} isDecorative />
+  </div>
+  {/* Not lazy: browsers do not load ahead what is hidden to the side of the screen. */}
+  {MENU_INGREDIENT_PLACEMENTS.map(({ ingredient, wide, compact }) => (
+    <Photo
+      class="ingredient"
+      data-ref="panel-ingredient"
+      name={pizza.ingredients[ingredient]}
+      loading="eager"
+      style={{
+        '--x': `${wide.x}vw`,
+        '--y': `${wide.y}%`,
+        '--size': `${wide.size}vw`,
+        '--compact-x': `${compact.x}vw`,
+        '--compact-y': `${compact.y}%`,
+        '--compact-size': `${compact.size}vw`,
+      }}
+    />
+  ))}
+  <Photo class="pizza" data-ref="panel-pizza" name={`pizzas/${pizza.id}`} loading="eager" />
+</article>
+
+<style>
+  .panel {
+    position: relative;
+    width: 55vw;
+    border-right: 1px solid #25120b40;
+  }
+
+  .cover {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 78% 72%, var(--pizza-center), var(--pizza-edge) 90%);
+    color: var(--pizza-text);
+    pointer-events: none;
+  }
+
+  .panel:has(button:focus-visible) .cover :global(.button) {
+    outline: 3px solid var(--pizza-text);
+    outline-offset: 3px;
+  }
+
+  .ingredient {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--size);
+    filter: drop-shadow(0 12px 12px #0004);
+  }
+
+  .pizza {
+    position: absolute;
+    right: -6vw;
+    bottom: -7svh;
+    width: min(37vw, 74svh);
+    max-width: none;
+    filter: drop-shadow(0 18px 22px #0006);
+  }
+
+  @media (width < 900px) {
+    .panel {
+      width: 82vw;
+      scroll-snap-align: center;
+    }
+
+    .ingredient {
+      top: var(--compact-y);
+      left: var(--compact-x);
+      width: var(--compact-size);
+    }
+
+    .pizza {
+      right: -9vw;
+      bottom: -34px;
+      width: min(74vw, 48svh);
+    }
+  }
+</style>

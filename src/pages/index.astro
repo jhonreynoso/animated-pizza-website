@@ -1,4 +1,5 @@
 ---
+import MenuSection from '../components/menu/MenuSection.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { FIRST_PIZZA } from '../data/pizzas';
 import { SITE } from '../data/site';
@@ -13,7 +14,9 @@ import { getImage } from '../lib/images';
   heroImage={getImage(`pizzas/${FIRST_PIZZA.id}`)}
 >
   <SiteHeader />
-  <main id="content"></main>
+  <main id="content">
+    <MenuSection />
+  </main>
 </BaseLayout>
 
 <script>

@@ -1,0 +1,89 @@
+---
+import type { Pizza } from '../../data/pizzas';
+import { MENU_COPY } from '../../data/sections';
+import { formatOrdinal, formatPrice } from '../../lib/format';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  pizza: Pizza;
+  index: number;
+  /** For the copy that only repeats the text in other colours: it cannot be used or read aloud. */
+  isDecorative?: boolean;
+}
+
+const { pizza, index, isDecorative = false } = Astro.props;
+---
+
+<div class:list={['text', { decorative: isDecorative }]} inert={isDecorative}>
+  <small>{formatOrdinal(index)}</small>
+  <h3>{pizza.name}</h3>
+  <p>{pizza.description}</p>
+  <strong>{formatPrice(pizza.price)}</strong>
+  <Button class="action" variant="ink" data-ref={isDecorative ? undefined : 'show'}>
+    {MENU_COPY.showButton}
+  </Button>
+</div>
+
+<style>
+  .text {
+    position: absolute;
+    top: max(92px, 15svh);
+    left: 7.4vw;
+    width: 25vw;
+  }
+
+  small {
+    font: 600 15px / 1 var(--font-body);
+  }
+
+  h3 {
+    margin: 12px 0 14px;
+    font-size: min(4.5vw, 9svh);
+  }
+
+  p {
+    max-width: 17vw;
+  }
+
+  strong {
+    display: block;
+    margin: 14px 0 18px;
+    font: 400 30px / 1.1 var(--font-display);
+  }
+
+  .decorative .action {
+    background: var(--pizza-text);
+    color: var(--pizza-edge);
+  }
+
+  @media (width < 900px) {
+    .text {
+      top: 74px;
+      left: 20px;
+      width: calc(82vw - 40px);
+    }
+
+    h3 {
+      max-width: 62vw;
+      margin: 8px 0;
+      font-size: min(11vw, 64px);
+    }
+
+    p {
+      max-width: 30ch;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    strong {
+      margin: 8px 0 10px;
+      font-size: 26px;
+    }
+  }
+
+  @media (600px <= width < 900px) {
+    p {
+      font-size: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import { PIZZAS } from '../../data/pizzas';
+import { MENU_COPY } from '../../data/sections';
+import Button from '../ui/Button.astro';
+import Headline from '../ui/Headline.astro';
+import MenuPanel from './MenuPanel.astro';
+---
+
+<section class="menu" id="menu" data-section="menu" aria-label="Carta">
+  <div class="track" data-ref="track">
+    <div class="intro">
+      <Headline class="headline" lines={MENU_COPY.headline} />
+      <p>{MENU_COPY.intro}</p>
+    </div>
+    {PIZZAS.map((pizza, i) => (
+      <MenuPanel pizza={pizza} index={i} />
+    ))}
+    <div class="intro outro">
+      <h2 class="headline">
+        {MENU_COPY.outro.headline.map((line) => (
+          <span class="line">{line} </span>
+        ))}
+      </h2>
+      <p>{MENU_COPY.outro.text}</p>
+      <Button class="action" variant="cream" href="#builder">
+        {MENU_COPY.outro.button}
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+
+  .track {
+    position: relative;
+    display: flex;
+    width: max-content;
+    height: 100svh;
+    min-height: 580px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 46vw;
+    padding: 0 3vw 0 max(5vw, 16px);
+  }
+
+  .headline {
+    color: var(--color-brand);
+    font-size: min(8.2vw, 17.5svh);
+  }
+
+  p {
+    max-width: 34ch;
+    margin-top: 22px;
+  }
+
+  .action {
+    align-self: flex-start;
+    margin-top: 24px;
+  }
+
+  .outro {
+    width: 58vw;
+    padding-left: max(9vw, 16px);
+    background: var(--color-brand);
+    color: #fdf0df;
+  }
+
+  .outro .headline {
+    color: var(--color-cream);
+    font-size: min(7.4vw, 16svh);
+  }
+
+  .line {
+    display: block;
+  }
+
+  /* Starts one screen earlier, right behind the hero, so the cream stain uncovers it. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .menu {
+      margin-top: calc(-1 * max(100svh, 580px));
+    }
+  }
+
+  /* Without the scroll animation the menu is swiped sideways. */
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    .menu {
+      overflow-x: auto;
+    }
+  }
+
+  @media (width < 900px) {
+    .menu {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .intro {
+      width: 88vw;
+      padding: 0 20px;
+      scroll-snap-align: center;
+    }
+
+    .outro {
+      padding-left: 44px;
+    }
+
+    .headline {
+      font-size: min(17.5vw, 96px);
+    }
+  }
+</style>
